@@ -86,6 +86,7 @@ label.l{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}.row2{di
 <div class="top"><span style="width:40px"></span><span>Meal Plan</span><span style="width:40px"></span></div>
 <div class="tip"><span class="ti">💡</span><div>Pick a week with the arrows or dropdown (✓ planned, 🛒 has a list). Tap any meal for the full recipe or to swap it.</div></div>
 <div class="wkbar"><button data-wsh="-1" aria-label="Previous week">‹</button><select class="wksel" aria-label="Choose a week"></select><button data-wsh="1" aria-label="Next week">›</button></div><div class="wkst" id="wkst1"></div>
+<div id="delbox"></div>
 <div id="adjbox"></div>
 <div class="seg" id="seg"><button data-s="plan" class="on">My Plan</button><button data-s="fav">Favorites</button><button data-s="sug">Suggested</button></div>
 <div class="pad" id="plist"></div><div class="err" id="perr"></div>
@@ -205,7 +206,7 @@ label.l{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}.row2{di
 const $=id=>document.getElementById(id);
 const esc=s=>{const d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML.replace(/"/g,'&quot;')};
 const blank=()=>({v:4,ci:{},wk:'',weeks:{},stats:{u:'us',age:0,sex:'',cm:0,kg:0,goalKg:0,goal:'maintain',pace:'steady',act:'light',saved:false},goals:{on:false,mode:'day',preset:'',cal:0,p:0,c:0,f:0,fiber:0,sodium:0,diet:''},gl:[],fav:[],plan:null,sugg:[],items:[],low:[]});
-let S=blank(),seg='plan',sample=null,adjBusy=false;
+let S=blank(),seg='plan',sample=null,adjBusy=false,delAsk=false,delUndo=null;
 try{const t=JSON.parse(localStorage.getItem('pp2')||'null');if(t&&typeof t==='object'){S=Object.assign(blank(),t);if(t.v!==3&&t.v!==4){S.plan=null;S.sugg=[];S.gl=S.gl.filter(g=>!g.plan)}}}catch(e){}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -218,13 +219,18 @@ const DN=['monday','tuesday','wednesday','thursday','friday','saturday','sunday'
 const dayDate=day=>{const i=DN.indexOf(String(day||'').trim().toLowerCase());return i<0?'':fmtD(addD(kDate(S.wk),i))};
 function syncWeek(){if(!S.wk)S.wk=curKey();if(!S.weeks||typeof S.weeks!=='object')S.weeks={};if(S.plan||S.gl.length)S.weeks[S.wk]={plan:S.plan,gl:S.gl};else delete S.weeks[S.wk]}
 const save=()=>{syncWeek();try{const o=Object.assign({},S,{weeks:Object.assign({},S.weeks)});delete o.weeks[S.wk];localStorage.setItem('pp2',JSON.stringify(o))}catch(e){}};
-function switchWeek(k){if(!k||k===S.wk)return;cycAsk=false;cycMsg='';syncWeek();S.wk=k;const w=S.weeks[k]||{};S.plan=w.plan||null;S.gl=Array.isArray(w.gl)?w.gl.map(migrate):[];save();render()}
+function switchWeek(k){if(!k||k===S.wk)return;cycAsk=false;delAsk=false;delUndo=null;cycMsg='';syncWeek();S.wk=k;const w=S.weeks[k]||{};S.plan=w.plan||null;S.gl=Array.isArray(w.gl)?w.gl.map(migrate):[];save();render()}
 const shiftWeek=n=>switchWeek(ymd(addD(kDate(S.wk),7*n)));
+function renderDel(){const el=$('delbox');if(!el)return;if(delAsk&&S.plan){el.innerHTML=`<div class="adj" style="border-left-color:var(--er)"><b>Remove the meal plan for ${wkLabel(S.wk)}?</b><div class="mt" style="margin-top:2px">Its ${S.plan.days.length} dinner${S.plan.days.length>1?'s':''} and their ingredients come off this week's grocery list. Items you added to the list yourself stay.</div><div class="row"><button class="p" data-wdel="yes" style="background:var(--er)">Remove plan</button><button class="s" data-wdel="no">Cancel</button></div></div>`;return}
+ if(delUndo&&delUndo.k===S.wk&&!S.plan){el.innerHTML=`<div class="tip" style="margin:0 16px 10px"><span class="ti">🗑</span><div style="flex:1">Meal plan for ${wkLabel(S.wk)} removed.</div><button class="link" data-wdel="undo">Undo</button></div>`;return}
+ el.innerHTML=''}
+function removePlan(){if(!S.plan)return;delUndo={k:S.wk,plan:JSON.parse(JSON.stringify(S.plan)),gl:JSON.parse(JSON.stringify(S.gl))};S.plan=null;S.gl.forEach(g=>g.c=g.c.filter(x=>!x.p));S.gl=S.gl.filter(g=>g.c.length);delAsk=false;save();render()}
+function undoRemove(){const u=delUndo;if(!u||u.k!==S.wk)return;S.plan=u.plan;S.gl=u.gl.map(migrate);delUndo=null;save();render()}
 function renderWeeks(){const cur=curKey(),keys=new Set(Object.keys(S.weeks||{}));keys.add(S.wk);let lo=addD(kDate(cur),-56),hi=addD(kDate(cur),7*16);keys.forEach(k=>{const d=kDate(k);if(d<lo)lo=d;if(d>hi)hi=d});
  const groups={};for(let d=new Date(lo);d<=hi;d=addD(d,7)){const k=ymd(d),w=k===S.wk?{plan:S.plan,gl:S.gl}:(S.weeks[k]||{}),mo=d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),tags=(k===cur?' • now':'')+(w.plan?' ✓':'')+((w.gl||[]).length?' 🛒':'');(groups[mo]=groups[mo]||[]).push(`<option value="${k}"${k===S.wk?' selected':''}>${wkLabel(k)}${tags}</option>`)}
  const opts=Object.keys(groups).map(m=>`<optgroup label="${m}">${groups[m].join('')}</optgroup>`).join(''),isCur=S.wk===cur,rel=isCur?'This week':(S.wk<cur?'Past week':'Upcoming week');
  document.querySelectorAll('.wksel').forEach(s=>{s.innerHTML=opts;s.value=S.wk});
- $('wkst1').innerHTML=`<span>${rel} · ${S.plan?'meal plan ready':'no meal plan yet'}</span>${isCur?'':'<button class="link" data-wnow>Go to this week</button>'}`;
+ $('wkst1').innerHTML=`<span>${rel} · ${S.plan?'meal plan ready':'no meal plan yet'}</span><span>${S.plan&&!delAsk?'<button class="link" data-wdel="ask" style="color:var(--er)">Remove plan</button>':''}${isCur?'':'<button class="link" data-wnow style="margin-left:12px">Go to this week</button>'}</span>`;renderDel();
  $('wkst2').innerHTML=`<span>${rel} · ${S.gl.length?S.gl.length+' item'+(S.gl.length>1?'s':''):'list is empty'}</span>${isCur?'':'<button class="link" data-wnow>Go to this week</button>'}`;
  $('gen').textContent='✦ '+(S.plan?'Generate New Plan':'Generate Plan')+' for '+wkLabel(S.wk);
  $('pwk').textContent=wkLabel(S.wk);
@@ -335,6 +341,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-rm]')){const n=S.items[+b.dataset.rm];S.items.splice(+b.dataset.rm,1);S.low=S.low.filter(x=>x!==n);save();renderChips();return}
  if(b=t.closest('[data-ci]')){if(b.dataset.ci==='update'){ciFocus=true;go('stats')}else{if(!S.ci||typeof S.ci!=='object')S.ci={};logWeight(S.stats.kg);S.ci.last=today();save();render()}return}
  if(b=t.closest('[data-review]')){const w=staleWeeks();if(w.length){switchWeek(w[0]);go('plan')}return}
+ if(b=t.closest('[data-wdel]')){const a=b.dataset.wdel;if(a==='ask'){delAsk=true;renderWeeks()}else if(a==='no'){delAsk=false;renderWeeks()}else if(a==='yes')removePlan();else if(a==='undo')undoRemove();return}
  if(b=t.closest('[data-adj]')){const a=b.dataset.adj,err=$('adjerr');if(a==='regen'){genPlan(b,err);return}
   if(a==='one'){adjustWeek(S.wk,b,err).then(ok=>{if(ok){save();render()}});return}
   if(a==='all'){if(adjBusy)return;adjBusy=true;(async()=>{const ws=staleWeeks(),failed=[];let i=0,okc=0;document.querySelectorAll('[data-adj]').forEach(x=>x.disabled=true);try{for(const k of ws){i++;let ok=false;for(let tr=0;tr<2&&!ok;tr++){err.textContent='';b.textContent='Adjusting week '+i+' of '+ws.length+(tr?' (retrying)':'')+'…';ok=await adjustWeek(k,b,err);b.disabled=true}if(ok){okc++;save()}else failed.push(k)}}finally{adjBusy=false}render();const box=$('adjbox');if(!box)return;if(!failed.length){if(!box.innerHTML&&okc)box.innerHTML=`<div class="tip" style="border-left-color:var(--ac)"><span class="ti">✅</span><div>Adjusted all ${okc} week${okc>1?'s':''} to your new targets, with updated grocery lists.</div></div>`}else{const e2=$('adjerr');if(e2)e2.textContent=`Adjusted ${okc} of ${ws.length} weeks. Couldn't adjust ${failed.map(wkLabel).join(', ')}. Tap Adjust again to retry ${failed.length>1?'those':'that one'}.`}})();return}
