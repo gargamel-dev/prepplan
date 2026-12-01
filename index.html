@@ -4,13 +4,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PrepPlan Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,600;1,700;1,800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="apple-mobile-web-app-title" content="PrepPlan">
 <meta name="theme-color" content="#1f5c40">
 <style>
-:root{--fd:"Outfit","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#f5f8f4;--card:#fff;--tx:#17301f;--mut:#5f7568;--bd:#dce6dc;--ac:#1f5c40;--onac:#fff;--tint:#e6f0e5;--acx:#1f5c40;--hd:#1f5c40;--er:#a32d2d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--fd:"Exo 2","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#f5f8f4;--card:#fff;--tx:#17301f;--mut:#5f7568;--bd:#dce6dc;--ac:#1f5c40;--onac:#fff;--tint:#e6f0e5;--acx:#1f5c40;--hd:#1f5c40;--er:#a32d2d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101c15;--card:#1a2c21;--tx:#e9f3ec;--mut:#9bb5a5;--bd:#2b4636;--ac:#2f7d57;--tint:#234533;--acx:#7fd4a3;--hd:#16402d;--er:#f09595}}
 :root[data-theme="dark"]{--bg:#101c15;--card:#1a2c21;--tx:#e9f3ec;--mut:#9bb5a5;--bd:#2b4636;--ac:#2f7d57;--tint:#234533;--acx:#7fd4a3;--hd:#16402d;--er:#f09595}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -74,11 +74,11 @@ label.l{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}.row2{di
 .hl{outline:3px solid #c9892b;outline-offset:2px}
 .gnew{display:inline-block;font-size:12px;color:var(--acx);border:1px dashed var(--ac);border-radius:999px;padding:1px 8px;margin-top:4px}
 
-/* Type: Outfit for headings, numbers and buttons; Figtree for reading text */
-h1,h2,h3,.top>span,.dh,.step,.gh,.monh b,.wk,.brand h1,button.p,button.s,.seg button,.tabbar button,.pnum b,.wkbar select,.cd .n,.step .num,.hs2 .num,.grow .gt b,.qs b,.mc .bd>b,.mini .t b{font-family:var(--fd)}
+/* Type: Exo 2 Italic for headings, numbers and buttons; Figtree for reading text */
+h1,h2,h3,.top>span,.dh,.step,.gh,.monh b,.wk,.brand h1,button.p,button.s,.seg button,.tabbar button,.pnum b,.wkbar select,.cd .n,.step .num,.hs2 .num,.grow .gt b,.qs b,.mc .bd>b,.mini .t b{font-family:var(--fd);font-style:italic;font-weight:700}
 .mc .bd>b{font-size:17px;font-weight:600;line-height:1.25}
 h1,h2,h3,.top>span,.monh b,.brand h1{letter-spacing:-.01em;text-wrap:balance}
-.brand h1{font-weight:800}.top>span{font-weight:700}.dh{font-weight:600}.dh .dd,.step .opt{font-family:var(--fb)}
+.brand h1,.top>span,h2.s,.monh b{font-weight:800}.dh,.step{font-weight:700}.tabbar button.on{font-weight:700}.dh .dd,.step .opt{font-style:normal}.dh .dd,.step .opt{font-family:var(--fb)}
 button.p,button.s{letter-spacing:.01em}.tabbar button{letter-spacing:.02em}
 .pnum b,.cd .n,.gc2,.q{font-variant-numeric:tabular-nums}
 </style></head><body><div class="app">
