@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-title" content="PrepPlan">
 <meta name="theme-color" content="#1f5c40">
 <style>
-:root{--sky:#d9ecef;--mtn:#4f8a67;--mtn2:#a8c9b3;--snow:#ffffff;--gold:#c9892b;--fd:"Exo 2","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#f5f8f4;--card:#fff;--tx:#17301f;--mut:#5f7568;--bd:#dce6dc;--ac:#1f5c40;--onac:#fff;--tint:#e6f0e5;--acx:#1f5c40;--hd:#1f5c40;--er:#a32d2d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#142734;--mtn:#2e5d45;--mtn2:#1d3a2c;--snow:#dfe9e3;--gold:#e0a64a;--bg:#101c15;--card:#1a2c21;--tx:#e9f3ec;--mut:#9bb5a5;--bd:#2b4636;--ac:#2f7d57;--tint:#234533;--acx:#7fd4a3;--hd:#16402d;--er:#f09595}}
-:root[data-theme="dark"]{--sky:#142734;--mtn:#2e5d45;--mtn2:#1d3a2c;--snow:#dfe9e3;--gold:#e0a64a;--bg:#101c15;--card:#1a2c21;--tx:#e9f3ec;--mut:#9bb5a5;--bd:#2b4636;--ac:#2f7d57;--tint:#234533;--acx:#7fd4a3;--hd:#16402d;--er:#f09595}
+:root{--sky:#d9ecef;--skyA:#b9dbea;--skyB:#eaf4ef;--skyC:#f3b779;--skyD:#fde6c4;--mtnD:#3a6b4f;--mtn:#4f8a67;--mtn2:#a8c9b3;--snow:#ffffff;--gold:#c9892b;--fd:"Exo 2","Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#f5f8f4;--card:#fff;--tx:#17301f;--mut:#5f7568;--bd:#dce6dc;--ac:#1f5c40;--onac:#fff;--tint:#e6f0e5;--acx:#1f5c40;--hd:#1f5c40;--er:#a32d2d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#142734;--skyA:#0d1a27;--skyB:#1b3242;--skyC:#3b2948;--skyD:#a0613a;--mtnD:#1f4333;--mtn:#2e5d45;--mtn2:#1d3a2c;--snow:#dfe9e3;--gold:#e0a64a;--bg:#101c15;--card:#1a2c21;--tx:#e9f3ec;--mut:#9bb5a5;--bd:#2b4636;--ac:#2f7d57;--tint:#234533;--acx:#7fd4a3;--hd:#16402d;--er:#f09595}}
+:root[data-theme="dark"]{--sky:#142734;--skyA:#0d1a27;--skyB:#1b3242;--skyC:#3b2948;--skyD:#a0613a;--mtnD:#1f4333;--mtn:#2e5d45;--mtn2:#1d3a2c;--snow:#dfe9e3;--gold:#e0a64a;--bg:#101c15;--card:#1a2c21;--tx:#e9f3ec;--mut:#9bb5a5;--bd:#2b4636;--ac:#2f7d57;--tint:#234533;--acx:#7fd4a3;--hd:#16402d;--er:#f09595}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--fb)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
@@ -110,6 +110,27 @@ button.p,button.s{letter-spacing:.01em}.tabbar button{letter-spacing:.02em}
 .cl-how ul{margin:6px 0 0;padding-left:18px;font-size:14px}.cl-how summary{cursor:pointer;font-weight:600}
 .cl-mini{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1.5px solid var(--gold);border-radius:16px;padding:12px 14px;margin-bottom:18px;font:inherit;color:var(--tx);text-align:left;cursor:pointer}
 .cl-mini .ic{font-size:30px}.cl-mini b{font-family:var(--fd);font-style:italic}.cl-mini .go{margin-left:auto;color:var(--acx);font-size:20px}
+.cl-hero{position:relative}
+.cl-hero .cloud{fill:#fff;opacity:.75}.cl-hero .c1{animation:cl-drift 38s linear infinite}.cl-hero .c2{animation:cl-drift 52s linear infinite;animation-delay:-20s}
+@keyframes cl-drift{from{transform:translateX(-120px)}to{transform:translateX(380px)}}
+.cl-hero .camp.new{animation:cl-pop .9s cubic-bezier(.3,1.6,.5,1) 1.1s both;transform-box:fill-box;transform-origin:center}
+@keyframes cl-pop{0%{transform:scale(1)}40%{transform:scale(2.2)}100%{transform:scale(1)}}
+.cl-hero .meb{fill:var(--card);stroke:var(--gold);stroke-width:2.5}
+.cl-hero .done{filter:drop-shadow(0 0 3px var(--gold))}
+.cl-next{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:10px}.cl-next b{color:var(--tx)}
+.cl-seg{height:12px;background:var(--tint);border-radius:9px;overflow:hidden;margin-top:4px;position:relative}.cl-seg span{display:block;position:relative;overflow:hidden;height:100%;background:linear-gradient(90deg,var(--gold),#f2c46b);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.cl-seg i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:200% 100%;animation:cl-shine 2.6s ease-in-out infinite}
+@keyframes cl-shine{from{background-position:150% 0}to{background-position:-50% 0}}
+.cl-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--acx);background:var(--tint);border-radius:999px;padding:3px 10px;margin-top:6px}
+.cl-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.cl-bdg{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:11px;color:var(--mut);line-height:1.2}
+.cl-bdg .md{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--tint);filter:grayscale(1);opacity:.45;position:relative}
+.cl-bdg.on{color:var(--tx);font-weight:600}.cl-bdg.on .md{filter:none;opacity:1;background:radial-gradient(circle at 35% 30%,#ffe7a8,var(--gold));box-shadow:0 2px 8px rgba(201,137,43,.45)}
+.cl-bdg.fresh .md{animation:cl-pop .9s cubic-bezier(.3,1.6,.5,1) .4s both}
+.cl-cele{animation:cl-in .5s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes cl-in{from{transform:translateY(-8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.cl-confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){.cl-hero .c1,.cl-hero .c2,.cl-seg i,.cl-hero .camp.new,.cl-bdg.fresh .md,.cl-cele{animation:none}.cl-seg span{transition:none}}
 .cl-bar{height:8px;background:var(--tint);border-radius:9px;overflow:hidden;margin-top:6px}.cl-bar span{display:block;height:100%;background:var(--gold)}
 </style></head><body><div class="app">
 
@@ -286,7 +307,7 @@ const ORDER=['Produce','Proteins','Pantry','Dairy','Other'],EM={Produce:'🥬',P
 const lk={};Object.keys(CATS).forEach(k=>CATS[k].forEach(n=>lk[n.toLowerCase()]=GR[k]||'Pantry'));
 const catOf=(n,c)=>ORDER.find(o=>o.toLowerCase()===String(c||'').toLowerCase())||lk[String(n).toLowerCase()]||'Other';
 
-function show(v){if(!$('v-'+v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(v!=='climb'){climbMsg='';climbAsk=false}const t=(v==='pantry'||v==='goals'||v==='stats')?'home':v==='groc'?'gcal':v==='climb'?'more':v;document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));window.scrollTo(0,0);if(v==='goals')fillGoals();if(v==='stats')fillStats();if(v==='gcal'){renderGcal();const c=document.querySelector('#gcalbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}if(v==='cal'){const c=document.querySelector('#calbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}}
+function show(v){if(!$('v-'+v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(v!=='climb'){climbMsg='';climbAsk=false;climbFresh=[]}const t=(v==='pantry'||v==='goals'||v==='stats')?'home':v==='groc'?'gcal':v==='climb'?'more':v;document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));window.scrollTo(0,0);if(v==='goals')fillGoals();if(v==='stats')fillStats();if(v==='gcal'){renderGcal();const c=document.querySelector('#gcalbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}if(v==='cal'){const c=document.querySelector('#calbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}}
 function go(v){try{location.hash=v}catch(e){}show(v)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
@@ -489,7 +510,9 @@ function renderAdj(){const el=$('adjbox');if(!el)return;const s=isStale(S.plan),
  el.innerHTML=`<div class="adj"><b>⚠ This week's plan uses ${s.old?'your old targets':'older targets'}</b><div class="mt" style="margin-top:2px">${msg}</div><div class="row"><button class="p" data-adj="one">Adjust portions</button><button class="s" data-adj="regen">Regenerate week</button>${all.length>1?`<button class="link" data-adj="all">Adjust all ${all.length} upcoming weeks</button>`:''}</div><div class="bh"><b>Adjust portions</b> keeps the same meals and changes the amounts. <b>Regenerate</b> makes new meals.</div><div class="err" id="adjerr" style="margin:6px 0 0"></div></div>`}
 const CAMPS=[{t:0,n:'Base Camp',e:'⛺'},{t:.25,n:'Camp 1 · Foothills',e:'🌲'},{t:.5,n:'Camp 2 · Halfway Ridge',e:'🪨'},{t:.75,n:'Camp 3 · High Camp',e:'❄️'},{t:1,n:'Summit',e:'🏁'}];
 let climbMsg='',climbAsk=false;
-function climbState(){const s=S.stats||{};if(!(s.goal==='lose'||s.goal==='gain')||!s.goalKg)return null;
+function climbState(){const r=climbState0();if(r&&!r.bad)r.badges=BADGES.map(b=>({id:b.id,e:b.e,n:b.n,on:b.ok(r)}));return r}
+let climbFresh=[];
+function climbState0(){const s=S.stats||{};if(!(s.goal==='lose'||s.goal==='gain')||!s.goalKg)return null;
  const h=(s.hist||[]).filter(x=>x&&x.kg).sort((a,b)=>a.d<b.d?-1:1);
  if(!s.climb||!s.climb.start){if(!h.length)return null;s.climb={start:h[0].kg,d:h[0].d}}
  const c=s.climb,dir=s.goal,goal=s.goalKg,start=c.start,total=dir==='lose'?start-goal:goal-start;
@@ -500,19 +523,43 @@ function climbState(){const s=S.stats||{};if(!(s.goal==='lose'||s.goal==='gain')
  const streak=prev&&daysBetween(prev,curKey())<=7?run:0;
  const pCheck=es.length*25,pProg=Math.round(best*100)*10,pCamp=[.25,.5,.75].filter(t=>best>=t).length*100+(best>=1?300:0),pStreak=Math.max(0,longest-1)*20;
  const SUM=s.u==='metric'?3000:10000,unit=s.u==='metric'?'m':'ft';
- return{dir,goal,start,total,es,pf,best,cur,now,streak,longest,pts:pCheck+pProg+pCamp+pStreak,pCheck,pProg,pCamp,pStreak,SUM,unit,elev:Math.round(cur*SUM/10)*10,campIdx:CAMPS.filter(x=>best>=x.t-1e-9).length-1,left:Math.max(0,dir==='lose'?now-goal:goal-now)}}
+ return{dir,goal,start,total,es,pf,best,cur,now,streak,longest,pts:pCheck+pProg+pCamp+pStreak,pCheck,pProg,pCamp,pStreak,SUM,unit,elev:Math.round(cur*SUM/10)*10,campIdx:CAMPS.filter(x=>best>=x.t-1e-9).length-1,badges:null,left:Math.max(0,dir==='lose'?now-goal:goal-now)}}
 const cN=n=>Math.round(n).toLocaleString('en-US'),cE=n=>cN(Math.round(n/10)*10);
 const campW=(c,t)=>c.dir==='lose'?c.start-c.total*t:c.start+c.total*t;
+let climbAnim=null;
+const reduceMo=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function climbSvg(c){const W=340,H=210,P='M70 204 L250 182 L95 158 L230 132 L120 108 L205 84 L150 62 L170 32';
- return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mountain trail. You are ${Math.round((c?c.cur:0)*100)}% of the way to your goal."><rect class="sky" width="${W}" height="${H}"/><circle cx="292" cy="40" r="16" fill="var(--gold)" opacity=".55"/>
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mountain trail. You are ${Math.round((c?c.cur:0)*100)}% of the way to your goal."><defs>
+ <linearGradient id="g-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--skyA)"/><stop offset="1" stop-color="var(--skyB)"/></linearGradient>
+ <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--skyC)"/><stop offset="1" stop-color="var(--skyD)"/></linearGradient>
+ <linearGradient id="g-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mtn)"/><stop offset="1" stop-color="var(--mtnD)"/></linearGradient>
+ <radialGradient id="g-sun"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#g-dawn)"/><rect id="cl-gold" width="${W}" height="${H}" fill="url(#g-gold)" opacity="0"/>
+ <circle id="cl-sun" cx="286" cy="150" r="34" fill="url(#g-sun)"/>
+ <g class="c1"><ellipse class="cloud" cx="40" cy="44" rx="26" ry="8"/><ellipse class="cloud" cx="56" cy="38" rx="16" ry="9"/></g>
+ <g class="c2"><ellipse class="cloud" cx="0" cy="78" rx="20" ry="6"/><ellipse class="cloud" cx="12" cy="73" rx="12" ry="7"/></g>
  <polygon class="m2" points="0,170 60,112 110,140 170,84 230,130 282,96 340,150 340,210 0,210"/>
- <polygon class="m1" points="20,210 170,28 320,210"/><polygon class="snow" points="170,28 139.5,65 150,60 160,70 170,62 180,71 190,61 200.5,65"/>
+ <polygon points="20,210 170,28 320,210" fill="url(#g-mtn)"/><polygon points="170,28 320,210 205,210" fill="#000" opacity=".13"/>
+ <polygon class="snow" points="170,28 139.5,65 150,60 160,70 170,62 180,71 190,61 200.5,65"/>
  <path class="trail" id="cl-path" d="${P}"/><path class="done" id="cl-done" d="${P}" style="stroke-dasharray:0 9999"/>
  <g id="cl-camps"></g><line class="pole" x1="170" y1="30" x2="170" y2="8"/><polygon class="flag" points="170,8 188,13 170,18"/>
- <text class="me" id="cl-me" text-anchor="middle" dominant-baseline="central">🧗</text></svg>`}
-function placeClimb(c){const p=$('cl-path');if(!p||!p.getTotalLength)return;const L=p.getTotalLength(),cur=c?c.cur:0,best=c?c.best:0;
- $('cl-done').style.strokeDasharray=(L*cur).toFixed(1)+' 9999';const at=p.getPointAtLength(L*cur);const me=$('cl-me');me.setAttribute('x',at.x.toFixed(1));me.setAttribute('y',(at.y-12).toFixed(1));
- $('cl-camps').innerHTML=CAMPS.slice(1,4).map(k=>{const q=p.getPointAtLength(L*k.t),on=best>=k.t,lft=q.x<170;return `<circle class="camp${on?' on':''}" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5.5"/><text class="ctxt" x="${(q.x+(lft?-9:9)).toFixed(1)}" y="${(q.y+3.5).toFixed(1)}" text-anchor="${lft?'end':'start'}">${k.n.split(' · ')[0]}</text>`}).join('')}
+ <g id="cl-me"><circle class="meb" r="13"/><text class="me" text-anchor="middle" dominant-baseline="central" style="font-size:17px">🧗</text></g></svg>`}
+function climbPose(c,f){const p=$('cl-path');if(!p||!p.getTotalLength)return;const L=p.getTotalLength(),at=p.getPointAtLength(L*f);
+ $('cl-done').style.strokeDasharray=(L*f).toFixed(1)+' 9999';const sx=f>.96?(f-.96)/.04*-20:0;$('cl-me').setAttribute('transform',`translate(${(at.x+sx).toFixed(1)},${(at.y-15).toFixed(1)})`);
+ $('cl-gold').setAttribute('opacity',(f*.95).toFixed(3));$('cl-sun').setAttribute('cy',(150-f*112).toFixed(1))}
+function placeClimb(c){const p=$('cl-path');if(!p||!p.getTotalLength)return;const L=p.getTotalLength(),best=c?c.best:0,cur=c?c.cur:0,an=climbAnim,fresh=an&&an.newCamp!=null?an.newCamp:-1;climbAnim=null;
+ $('cl-camps').innerHTML=CAMPS.slice(1,4).map((k,i)=>{const q=p.getPointAtLength(L*k.t),on=best>=k.t,lft=q.x<170;return `<circle class="camp${on?' on':''}${fresh===i+1?' new':''}" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5.5"/><text class="ctxt" x="${(q.x+(lft?-9:9)).toFixed(1)}" y="${(q.y+3.5).toFixed(1)}" text-anchor="${lft?'end':'start'}">${k.n.split(' · ')[0]}</text>`}).join('');
+ if(!an||reduceMo()){climbPose(c,cur);return}
+ const t0=performance.now(),D=1400,ease=x=>1-Math.pow(1-x,3),from=an.from,to=cur;climbPose(c,from);
+ const ptsEl=$('cl-pts');const step=now=>{const k=Math.min(1,(now-t0)/D),e=ease(k);climbPose(c,from+(to-from)*e);if(ptsEl)ptsEl.textContent=cN(an.ptsFrom+(c.pts-an.ptsFrom)*e);if(k<1)requestAnimationFrame(step);else if(an.kind==='camp'||an.kind==='summit'||an.kind==='start')confetti(an.kind==='summit'?260:an.kind==='camp'?140:70);else if(an.kind==='up')confetti(40,true)};
+ requestAnimationFrame(step)}
+function confetti(n,small){if(reduceMo())return;const cv=document.createElement('canvas');cv.className='cl-confetti';document.body.appendChild(cv);const dpr=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+ const cs=getComputedStyle(document.documentElement),cols=[cs.getPropertyValue('--gold').trim()||'#c9892b','#f2c46b','#7fd4a3',cs.getPropertyValue('--ac').trim()||'#1f5c40','#ffffff','#e86a4a'];
+ const hero=document.querySelector('.cl-hero'),r=hero?hero.getBoundingClientRect():{left:0,top:0,width:W,height:200},ox=r.left+r.width/2,oy=r.top+r.height*.45;
+ const ps=Array.from({length:n},()=>{const a=-Math.PI/2+(Math.random()-.5)*(small?1.4:2.2),v=(small?4:6)+Math.random()*(small?4:7);return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)],sh:Math.random()<.3}});
+ const t0=performance.now(),D=small?1300:2600;const f=now=>{const t=now-t0;x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-t/D);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.sh){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()});if(t<D)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
+const BADGES=[{id:'first',e:'👣',n:'First step',ok:c=>c.es.length>=1},{id:'s3',e:'🔥',n:'3-week streak',ok:c=>c.longest>=3},{id:'s5',e:'⚡',n:'5-week streak',ok:c=>c.longest>=5},{id:'s10',e:'💎',n:'10-week streak',ok:c=>c.longest>=10},
+ {id:'c1',e:'🌲',n:'Foothills',ok:c=>c.best>=.25},{id:'c2',e:'🪨',n:'Halfway Ridge',ok:c=>c.best>=.5},{id:'c3',e:'❄️',n:'High Camp',ok:c=>c.best>=.75},{id:'top',e:'🏆',n:'Summit',ok:c=>c.best>=1}];
 function climbNudge(c){const h=c.es;if(h.length<2)return '';const a=h[h.length-2],b=h[h.length-1],dd=daysBetween(a.d,b.d);
  if(dd>=5&&Math.abs(b.kg-a.kg)/a.kg/(dd/7)>0.012)return `<div class="note" style="font-size:14px">⚠️ Your weight changed faster than about 1% a week since your last check-in. Faster isn't always better. A steady pace protects your muscle and energy, and is easier to keep. Talk with a doctor if it keeps up.</div>`;return ''}
 function renderClimb(){const el=$('climbbody');if(!el)return;const s=S.stats||{},us=(s.u||'us')!=='metric',U=us?'lb':'kg',toU=kg=>us?lb(kg):+(+kg).toFixed(1),c=climbState();
@@ -529,12 +576,14 @@ function renderClimb(){const el=$('climbbody');if(!el)return;const s=S.stats||{}
  const loggedToday=c.es.length&&c.es[c.es.length-1].d===today();
  el.innerHTML=`${climbMsg?`<div class="cl-cele" role="status">${climbMsg}</div>`:''}
  <div class="cl-hero">${climbSvg(c)}<div class="cl-cap"><h3>${head}</h3><div class="mt">${sub}</div>
- <div class="cl-bar" aria-hidden="true"><span style="width:${Math.round(c.cur*100)}%"></span></div>
- <div class="cl-nums"><div><b>${cN(c.pts)}</b><span>points</span></div><div><b>${cN(c.elev)}</b><span>${c.unit} of ${cN(c.SUM)}</span></div><div><b>${c.streak}🔥</b><span>week streak</span></div></div></div></div>
+ ${next?(()=>{const a=CAMPS[ci].t,sp=Math.max(0,Math.min(1,(c.cur-a)/(next.t-a))),togo=Math.max(0,c.dir==='lose'?c.now-campW(c,next.t):campW(c,next.t)-c.now);return `<div class="cl-next"><span>Next: <b>${next.n.split(' · ')[0]}</b></span><span><b>${wf(togo)}</b> to go</span></div><div class="cl-seg" role="progressbar" aria-valuenow="${Math.round(sp*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to ${next.n}"><span style="width:${Math.max(4,Math.round(sp*100))}%"><i></i></span></div>`})():''}
+ <span class="cl-chip">⛺ ${ci+1} of 5 camps · ${Math.round(c.cur*100)}% of the climb</span>
+ <div class="cl-nums"><div><b id="cl-pts">${cN(c.pts)}</b><span>points</span></div><div><b>${cN(c.elev)}</b><span>${c.unit} of ${cN(c.SUM)}</span></div><div><b>${c.streak}🔥</b><span>week streak</span></div></div></div></div>
  ${climbNudge(c)}
  <div class="cl-card"><h3>${loggedToday?'Update today\'s weight':'Log your weight'}</h3><div class="mt">Check in once a week, same time of day, for the truest trail. +25 points every check-in.</div>
  <div class="cl-log"><div><label class="l" for="c-w">Today (${U})</label><input id="c-w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="${toU(c.now)}"></div><button class="p" data-clog>Log it</button></div><div class="err" id="c-err" style="margin:8px 0 0"></div></div>
  <div class="cl-card"><h3>Trail camps</h3><div class="cl-camps">${CAMPS.map((k,i)=>{const on=c.best>=k.t-1e-9;return `<div class="cl-camp${on?' on':''}"><span class="dot">${on?'✓':k.e}</span><span class="nm"><b>${k.n}</b><div class="mt">${i===0?'Start · '+wf(c.start):wf(campW(c,k.t))}</div></span><span class="pt">${i===0?'':on?'reached':'+'+(k.t>=1?300:100)+' pts'}</span></div>`}).join('')}</div></div>
+ <div class="cl-card"><h3>Badges</h3><div class="mt">${c.badges.filter(x=>x.on).length} of ${BADGES.length} earned. Keep checking in to collect them all.</div><div class="cl-badges">${c.badges.map(x=>`<div class="cl-bdg${x.on?' on':''}${x.on&&climbFresh.includes(x.id)?' fresh':''}"><span class="md" aria-hidden="true">${x.on?x.e:'🔒'}</span>${x.n}</div>`).join('')}</div></div>
  ${rows?`<div class="cl-card"><h3>Your check-ins</h3><table class="cl-hist"><tbody>${rows}</tbody></table></div>`:''}
  <div class="cl-card cl-how"><details><summary>How points work</summary><ul><li><b>+25</b> for every check-in (${cN(c.pCheck)} so far)</li><li><b>+10</b> for every 1% of the way to your goal (${cN(c.pProg)} so far)</li><li><b>+100</b> for each camp and <b>+300</b> for the summit (${cN(c.pCamp)} so far)</li><li><b>+20</b> for every week you keep your check-in streak going (${cN(c.pStreak)} so far)</li></ul><div class="mt" style="margin-top:6px">Points never go down. A small slide back is a normal part of any climb, so you keep everything you've earned.</div></details></div>
  <div style="text-align:center;margin:4px 0 18px">${climbAsk?`<div class="note" style="text-align:left"><b>Start a new climb from ${wf(c.now)}?</b><div class="mt" style="margin:2px 0 8px">Your points and camps reset. Your weight history stays saved.</div><button class="p" data-creset="yes" style="padding:8px 14px">Start over</button> <button class="s" data-creset="no" style="padding:8px 14px">Cancel</button></div>`:`<button class="link" data-go="stats">Change my goal weight</button> · <button class="link" data-creset="ask">Start a new climb</button>`}</div>`;
@@ -553,13 +602,15 @@ function climbLog(){const us=(S.stats.u||'us')!=='metric',v=+$('c-w').value,err=
  else if(a.cur>b.cur+1e-9)m=`⛰ <b>You climbed ${cE((a.cur-b.cur)*a.SUM)} ${a.unit}!</b> +${a.pts-b.pts} points. Nice work.`;
  else if(a.cur<b.cur-1e-9)m=`🌤 <b>A little slide this week.</b> That happens on every climb. You still earned +${a.pts-b.pts} points for checking in, and you keep everything you've earned.`;
  else m=`👍 <b>Checked in.</b> +${a.pts-b.pts} points. Holding steady is still progress on the trail.`;
- climbMsg=m;save();render();window.scrollTo(0,0)}
+ const nb=a.badges.filter(x=>x.on&&!b.badges.find(y=>y.id===x.id).on);climbFresh=nb.map(x=>x.id);if(nb.length)m+=`<div style="margin-top:6px">🏅 New badge${nb.length>1?'s':''}: <b>${nb.map(x=>x.n).join(', ')}</b></div>`;
+ climbAnim={from:b.cur,ptsFrom:b.pts,kind:a.best>=1&&b.best<1?'summit':a.campIdx>b.campIdx?'camp':a.cur>b.cur+1e-9?'up':'same',newCamp:a.campIdx>b.campIdx&&a.campIdx<4?a.campIdx:null};
+ climbMsg=m;save();window.scrollTo(0,0);render()}
 function climbStart(){const us=(S.stats.u||'us')!=='metric',f=us?0.45359237:1,w=+$('c-sw').value,g=+$('c-gw').value,err=$('c-err');err.textContent='';
  if(!(w>0)||!(g>0)){err.textContent='Enter your current weight and your goal weight.';return}
  if(Math.abs(w-g)<(us?1:0.5)){err.textContent='Your goal weight is the same as your current weight. Pick a goal to climb toward.';return}
  const kg=+(w*f).toFixed(3),gk=+(g*f).toFixed(3);Object.assign(S.stats,{u:S.stats.u||'us',kg,goalKg:gk,goal:gk<kg?'lose':'gain'});logWeight(kg);S.stats.climb={start:kg,d:today()};
  if(!S.ci||typeof S.ci!=='object')S.ci={};S.ci.last=today();climbAfterWeight();
- climbMsg=`⛺ <b>Welcome to Base Camp!</b> Your climb to ${wf(gk)} starts now. +25 points for your first check-in. See you on the trail next week.`;save();render();window.scrollTo(0,0)}
+ climbMsg=`⛺ <b>Welcome to Base Camp!</b> Your climb to ${wf(gk)} starts now. +25 points and your first badge for checking in. You're already 1 of 5 camps in.`;climbFresh=['first'];climbAnim={from:0,ptsFrom:0,kind:'start'};save();window.scrollTo(0,0);render()}
 function renderProg(){const el=$('sprog');if(!el)return;el.innerHTML=`<button class="nx" data-go="climb"><span><b>🏔 Goal Climb:</b> log your weight and track your progress</span><span>›</span></button>`}
 function withWeek(k,fn){if(k===S.wk){fn();return}syncWeek();const cp=S.plan,cg=S.gl,w=S.weeks[k]||{};S.plan=w.plan||null;S.gl=Array.isArray(w.gl)?w.gl.map(migrate):[];try{fn()}finally{if(S.plan||S.gl.length)S.weeks[k]={plan:S.plan,gl:S.gl};S.plan=cp;S.gl=cg}}
 function rebuildPlanGl(){S.gl.forEach(g=>g.c=g.c.filter(x=>!x.p));S.gl=S.gl.filter(g=>g.c.length);(S.plan.days||[]).forEach(d=>(d.ingredients||[]).forEach(s=>{const q=parseQty(s);if(q.name)setC(q.name,'',d.name,q.q,q.u,onHand(keyOf(q.name)),s,true)}))}
