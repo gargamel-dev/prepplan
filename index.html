@@ -146,8 +146,6 @@ button.p,button.s{letter-spacing:.01em}.tabbar button{letter-spacing:.02em}
 .ny-card button.p{background:#f2c46b;color:#3a2408;border-color:#f2c46b}
 .ny-card .link{color:#ffe7a8}
 .ny-cd{display:inline-flex;align-items:center;gap:6px;font:italic 700 13px var(--fd);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 11px;margin:0 0 8px}
-.ny-sug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
-.ny-sug button{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 10px;cursor:pointer}
 .ny-q{font:italic 700 19px/1.3 var(--fd);margin:6px 0 4px}
 .ny-tip{font-size:13px;background:rgba(0,0,0,.18);border-radius:10px;padding:8px 10px;margin-top:10px}
 @media (prefers-reduced-motion:reduce){.cl-hero .sf,.cl-hero .bulb{animation:none}}
@@ -462,8 +460,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-sc]')){const a=b.dataset.sc;if(a==='save'){const n=$('sc-name').value.trim();if(!n){$('sc-err1').textContent='Enter your school name.';return}S.school=Object.assign(S.school||{},{name:n.slice(0,120),hall:$('sc-hall').value.trim().slice(0,80)});scEdit=false;save();renderSchool()}else if(a==='edit'){scEdit=true;renderSchool()}else if(a==='go')scGo(b);return}
  if(b=t.closest('[data-scm]')){const tx=$('sc-text');if(tx){S.school.draft=tx.value.slice(0,6000)}scMeal=b.dataset.scm;renderSchool();return}
  if(b=t.closest('[data-scx]')){const i=+b.dataset.scx;URL.revokeObjectURL(scImgs[i].url);scImgs.splice(i,1);const tx=$('sc-text');if(tx)S.school.draft=tx.value.slice(0,6000);renderSchool();return}
- if(b=t.closest('[data-rsug]')){const x=$('r-txt');if(x){x.value=b.dataset.rsug;x.focus()}return}
-if(b=t.closest('[data-res]')){const a=b.dataset.res;if(a==='save'){resSave();return}resEdit=a==='edit';renderClimb();if(resEdit){const x=$('r-txt');if(x)x.focus()}return}
+ if(b=t.closest('[data-res]')){const a=b.dataset.res;if(a==='save'){resSave();return}resEdit=a==='edit';renderClimb();if(resEdit){const x=$('r-txt');if(x)x.focus()}return}
  if(t.closest('[data-clog]')){climbLog();return}
  if(t.closest('[data-cstart]')){climbStart();return}
  if(b=t.closest('[data-creset]')){const a=b.dataset.creset;if(a==='ask')climbAsk=true;else if(a==='no')climbAsk=false;else{const c=climbState();if(c){S.stats.climb={start:c.now,d:today()};climbAsk=false;climbMsg='⛺ <b>New climb started.</b> You\'re back at Base Camp. Let\'s go!';save()}}renderClimb();return}
@@ -632,14 +629,12 @@ function resCard(c){const s=S.stats||{},ny=nySeason(),r=s.res&&s.res.text?s.res:
   ${fresh?`<div class="ny-tip">New year, fresh start. Want a clean trail for ${ny.Y}? <button class="link" data-creset="ask">Start a fresh climb</button></div>`:''}
   <div style="margin-top:8px"><button class="link" data-res="edit">Edit my resolution</button></div></div>`}
  if(!ny&&!resEdit)return '';const Y=r?r.y:ny.Y,us=(s.u||'us')!=='metric';
- const sug=[c&&!c.bad?`Reach ${wf(c.goal)} by spring`:'Reach my goal weight by spring','Check in every week','Cook 4 dinners at home a week','Eat protein at every meal'];
  return `<div class="cl-card ny-card">${cd}<h3>${r?'Edit your '+Y+' resolution':ny.pre?'🎆 Start your '+Y+' resolution':'🎆 Your '+Y+' fresh start'}</h3>
  <div class="mt">${r?'Keep it specific so you know when you\'ve done it.':ny.pre?'This is your moment. A new year is the perfect fresh start, and you don\'t have to wait for January 1 to begin. Write down your goal, pick when you\'ll work on it and take your first step today. Future you will thank you.':'New year, fresh start, and it starts with you. Write down your goal, pick when you\'ll work on it and take your first step today. Every small step adds up to the summit.'}</div>
- <label class="l" for="r-txt" style="margin-top:10px">My resolution</label><textarea id="r-txt" rows="2" maxlength="120" placeholder="Reach my goal weight by spring">${r?esc(r.text):''}</textarea>
- <div class="ny-sug">${sug.map(x=>`<button data-rsug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+ <label class="l" for="r-txt" style="margin-top:10px">My resolution</label><textarea id="r-txt" rows="2" maxlength="120" placeholder="Type your resolution here">${r?esc(r.text):''}</textarea>
  <label class="l" for="r-plan" style="margin-top:6px">When and where I'll do it (optional)</label><input id="r-plan" maxlength="100" placeholder="Every Sunday morning I'll check in and prep my meals" value="${r&&r.plan?esc(r.plan):''}">
  <button class="p" data-res="save" style="width:100%;margin-top:12px">${r?'Save my resolution':'🥂 Make it official (+50 pts)'}</button>${r?`<div style="text-align:center;margin-top:8px"><button class="link" data-res="cancel">Cancel</button></div>`:''}<div class="err" id="r-err" style="margin:8px 0 0;color:#ffe7a8"></div></div>`}
-function resSave(){const t=($('r-txt').value||'').trim(),pl=($('r-plan').value||'').trim();if(!t){$('r-err').textContent='Write your resolution first, or tap one of the ideas.';return}
+function resSave(){const t=($('r-txt').value||'').trim(),pl=($('r-plan').value||'').trim();if(!t){$('r-err').textContent='Write your resolution first.';return}
  const ny=nySeason(),old=S.stats.res,isNew=!(old&&old.text);const b=climbState();S.stats.res={y:old&&old.text?old.y:(ny?ny.Y:new Date().getFullYear()),text:t.slice(0,120),plan:pl.slice(0,100),d:old&&old.d||today()};resEdit=false;
  const a=climbState();if(isNew){climbFresh=['res'];climbMsg=`🎆 <b>It's official!</b> Your ${S.stats.res.y} resolution is set.${a&&!a.bad?` +50 points and a new badge: <b>Resolution made</b>.`:` Now start your climb below to turn it into a mountain.`}`;if(a&&!a.bad&&b&&!b.bad)climbAnim={from:a.cur,ptsFrom:b.pts,kind:'same'}}else climbMsg='✏️ <b>Resolution updated.</b>';
  save();window.scrollTo(0,0);render();if(isNew)confetti(180)}
