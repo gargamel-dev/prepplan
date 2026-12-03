@@ -132,6 +132,25 @@ button.p,button.s{letter-spacing:.01em}.tabbar button{letter-spacing:.02em}
 @keyframes cl-in{from{transform:translateY(-8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 .cl-confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 @media (prefers-reduced-motion:reduce){.cl-hero .c1,.cl-hero .c2,.cl-seg i,.cl-hero .camp.new,.cl-bdg.fresh .md,.cl-cele{animation:none}.cl-seg span{transition:none}}
+.cl-hero .sf{fill:#fff;opacity:.9;animation:cl-snow linear infinite}
+@keyframes cl-snow{from{transform:translate(0,-20px)}50%{transform:translate(6px,100px)}to{transform:translate(-2px,225px)}}
+.cl-hero .wire{fill:none;stroke:var(--mtnD);stroke-width:1.2;opacity:.7}
+.cl-hero .bulb{animation:cl-tw 1.6s ease-in-out infinite alternate}
+@keyframes cl-tw{from{opacity:1}to{opacity:.35}}
+.cl-hero .nyt{font:italic 800 11px var(--fd);fill:var(--gold);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.ny-card{background:linear-gradient(135deg,#7a1f2b,#a6343f 45%,#1f5c40);color:#fff;border:0;position:relative;overflow:hidden}
+.ny-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 88% 12%,rgba(255,231,168,.45),transparent 40%),radial-gradient(circle at 10% 100%,rgba(255,255,255,.12),transparent 45%)}
+.ny-card>*{position:relative;z-index:1}
+.ny-card h3{color:#fff}.ny-card .mt{color:rgba(255,255,255,.85)}.ny-card label.l{color:#fff}
+.ny-card textarea,.ny-card input{background:rgba(255,255,255,.95);color:#1b2a21;font:inherit;font-size:16px;width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:10px 12px;resize:vertical}
+.ny-card button.p{background:#f2c46b;color:#3a2408;border-color:#f2c46b}
+.ny-card .link{color:#ffe7a8}
+.ny-cd{display:inline-flex;align-items:center;gap:6px;font:italic 700 13px var(--fd);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 11px;margin:0 0 8px}
+.ny-sug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.ny-sug button{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 10px;cursor:pointer}
+.ny-q{font:italic 700 19px/1.3 var(--fd);margin:6px 0 4px}
+.ny-tip{font-size:13px;background:rgba(0,0,0,.18);border-radius:10px;padding:8px 10px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.cl-hero .sf,.cl-hero .bulb{animation:none}}
 .cl-bar{height:8px;background:var(--tint);border-radius:9px;overflow:hidden;margin-top:6px}.cl-bar span{display:block;height:100%;background:var(--gold)}
 
 /* School dining */
@@ -443,6 +462,8 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-sc]')){const a=b.dataset.sc;if(a==='save'){const n=$('sc-name').value.trim();if(!n){$('sc-err1').textContent='Enter your school name.';return}S.school=Object.assign(S.school||{},{name:n.slice(0,120),hall:$('sc-hall').value.trim().slice(0,80)});scEdit=false;save();renderSchool()}else if(a==='edit'){scEdit=true;renderSchool()}else if(a==='go')scGo(b);return}
  if(b=t.closest('[data-scm]')){const tx=$('sc-text');if(tx){S.school.draft=tx.value.slice(0,6000)}scMeal=b.dataset.scm;renderSchool();return}
  if(b=t.closest('[data-scx]')){const i=+b.dataset.scx;URL.revokeObjectURL(scImgs[i].url);scImgs.splice(i,1);const tx=$('sc-text');if(tx)S.school.draft=tx.value.slice(0,6000);renderSchool();return}
+ if(b=t.closest('[data-rsug]')){const x=$('r-txt');if(x){x.value=b.dataset.rsug;x.focus()}return}
+if(b=t.closest('[data-res]')){const a=b.dataset.res;if(a==='save'){resSave();return}resEdit=a==='edit';renderClimb();if(resEdit){const x=$('r-txt');if(x)x.focus()}return}
  if(t.closest('[data-clog]')){climbLog();return}
  if(t.closest('[data-cstart]')){climbStart();return}
  if(b=t.closest('[data-creset]')){const a=b.dataset.creset;if(a==='ask')climbAsk=true;else if(a==='no')climbAsk=false;else{const c=climbState();if(c){S.stats.climb={start:c.now,d:today()};climbAsk=false;climbMsg='⛺ <b>New climb started.</b> You\'re back at Base Camp. Let\'s go!';save()}}renderClimb();return}
@@ -545,7 +566,9 @@ function renderAdj(){const el=$('adjbox');if(!el)return;const s=isStale(S.plan),
  const msg=s.old?`Planned for <b>${s.old.cal} kcal</b> and <b>${s.old.p}g protein</b> per dinner. Your target is now <b>${s.now.cal} kcal</b> and <b>${s.now.p}g protein</b>.`:`This week was planned before PrepPlan tracked your targets. Your target is <b>${s.now.cal} kcal</b> and <b>${s.now.p}g protein</b> per dinner.`;
  el.innerHTML=`<div class="adj"><b>⚠ This week's plan uses ${s.old?'your old targets':'older targets'}</b><div class="mt" style="margin-top:2px">${msg}</div><div class="row"><button class="p" data-adj="one">Adjust portions</button><button class="s" data-adj="regen">Regenerate week</button>${all.length>1?`<button class="link" data-adj="all">Adjust all ${all.length} upcoming weeks</button>`:''}</div><div class="bh"><b>Adjust portions</b> keeps the same meals and changes the amounts. <b>Regenerate</b> makes new meals.</div><div class="err" id="adjerr" style="margin:6px 0 0"></div></div>`}
 const CAMPS=[{t:0,n:'Base Camp',e:'⛺'},{t:.25,n:'Camp 1 · Foothills',e:'🌲'},{t:.5,n:'Camp 2 · Halfway Ridge',e:'🪨'},{t:.75,n:'Camp 3 · High Camp',e:'❄️'},{t:1,n:'Summit',e:'🏁'}];
-let climbMsg='',climbAsk=false;
+let climbMsg='',climbAsk=false,resEdit=false;
+function nySeason(){const d=new Date(),m=d.getMonth(),y=d.getFullYear();if(m===11)return{Y:y+1,pre:true,days:Math.round((new Date(y+1,0,1)-new Date(y,11,d.getDate()))/864e5)};if(m===0)return{Y:y,pre:false,day:d.getDate()};return null}
+const HOLC=['#d64545','#2f9e5b','#f2c46b','#ffffff','#c9892b','#4a8fd6'];
 function climbState(){const r=climbState0();if(r&&!r.bad)r.badges=BADGES.map(b=>({id:b.id,e:b.e,n:b.n,on:b.ok(r)}));return r}
 let climbFresh=[];
 function climbState0(){const s=S.stats||{};if(!(s.goal==='lose'||s.goal==='gain')||!s.goalKg)return null;
@@ -558,8 +581,8 @@ function climbState0(){const s=S.stats||{};if(!(s.goal==='lose'||s.goal==='gain'
  const wks=[...new Set(es.map(x=>ymd(monOf(kDate(x.d)))))].sort();let longest=0,run=0,prev=null;wks.forEach(k=>{run=prev&&daysBetween(prev,k)===7?run+1:1;if(run>longest)longest=run;prev=k});
  const streak=prev&&daysBetween(prev,curKey())<=7?run:0;
  const pCheck=es.length*25,pProg=Math.round(best*100)*10,pCamp=[.25,.5,.75].filter(t=>best>=t).length*100+(best>=1?300:0),pStreak=Math.max(0,longest-1)*20;
- const SUM=s.u==='metric'?3000:10000,unit=s.u==='metric'?'m':'ft';
- return{dir,goal,start,total,es,pf,best,cur,now,streak,longest,pts:pCheck+pProg+pCamp+pStreak,pCheck,pProg,pCamp,pStreak,SUM,unit,elev:Math.round(cur*SUM/10)*10,campIdx:CAMPS.filter(x=>best>=x.t-1e-9).length-1,badges:null,left:Math.max(0,dir==='lose'?now-goal:goal-now)}}
+ const res=s.res&&s.res.text?s.res:null,pRes=res?50:0,SUM=s.u==='metric'?3000:10000,unit=s.u==='metric'?'m':'ft';
+ return{dir,goal,start,total,es,pf,best,cur,now,streak,longest,res,pRes,pts:pCheck+pProg+pCamp+pStreak+pRes,pCheck,pProg,pCamp,pStreak,SUM,unit,elev:Math.round(cur*SUM/10)*10,campIdx:CAMPS.filter(x=>best>=x.t-1e-9).length-1,badges:null,left:Math.max(0,dir==='lose'?now-goal:goal-now)}}
 const cN=n=>Math.round(n).toLocaleString('en-US'),cE=n=>cN(Math.round(n/10)*10);
 const campW=(c,t)=>c.dir==='lose'?c.start-c.total*t:c.start+c.total*t;
 let climbAnim=null;
@@ -579,6 +602,10 @@ function climbSvg(c){const W=340,H=210,P='M70 204 L250 182 L95 158 L230 132 L120
  <polygon class="snow" points="170,28 139.5,65 150,60 160,70 170,62 180,71 190,61 200.5,65"/>
  <path class="trail" id="cl-path" d="${P}"/><path class="done" id="cl-done" d="${P}" style="stroke-dasharray:0 9999"/>
  <g id="cl-camps"></g><line class="pole" x1="170" y1="30" x2="170" y2="8"/><polygon class="flag" points="170,8 188,13 170,18"/>
+ ${(()=>{const ny=nySeason();if(!ny)return '';let o='';const q=(x0,y0,cx,cy,x1,y1,t)=>[(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1];
+  [[0,3,62,28,128,5],[212,5,278,28,340,3]].forEach(g=>{o+=`<path class="wire" d="M${g[0]} ${g[1]} Q${g[2]} ${g[3]} ${g[4]} ${g[5]}"/>`;for(let i=1;i<8;i++){const [x,y]=q(...g,i/8);o+=`<circle class="bulb" cx="${x.toFixed(1)}" cy="${(y+2.5).toFixed(1)}" r="2.6" fill="${HOLC[(i+(g[0]?2:0))%6]}" style="animation-delay:${(i*.37%1.6).toFixed(2)}s"/>`}});
+  for(let i=0;i<22;i++){const x=(i*61+17)%W,r=1+(i*7%3)*.6,du=7+(i*13%9),de=-((i*29)%17);o+=`<circle class="sf" cx="${x}" cy="0" r="${r}" style="animation-duration:${du}s;animation-delay:${de}s"/>`}
+  return o+`<text class="nyt" x="192" y="17">${ny.Y}</text>`})()}
  <g id="cl-me"><circle class="meb" r="13"/><text class="me" text-anchor="middle" dominant-baseline="central" style="font-size:17px">🧗</text></g></svg>`}
 function climbPose(c,f){const p=$('cl-path');if(!p||!p.getTotalLength)return;const L=p.getTotalLength(),at=p.getPointAtLength(L*f);
  $('cl-done').style.strokeDasharray=(L*f).toFixed(1)+' 9999';const sx=f>.96?(f-.96)/.04*-20:0;$('cl-me').setAttribute('transform',`translate(${(at.x+sx).toFixed(1)},${(at.y-15).toFixed(1)})`);
@@ -590,16 +617,34 @@ function placeClimb(c){const p=$('cl-path');if(!p||!p.getTotalLength)return;cons
  const ptsEl=$('cl-pts');const step=now=>{const k=Math.min(1,(now-t0)/D),e=ease(k);climbPose(c,from+(to-from)*e);if(ptsEl)ptsEl.textContent=cN(an.ptsFrom+(c.pts-an.ptsFrom)*e);if(k<1)requestAnimationFrame(step);else if(an.kind==='camp'||an.kind==='summit'||an.kind==='start')confetti(an.kind==='summit'?260:an.kind==='camp'?140:70);else if(an.kind==='up')confetti(40,true)};
  requestAnimationFrame(step)}
 function confetti(n,small){if(reduceMo())return;const cv=document.createElement('canvas');cv.className='cl-confetti';document.body.appendChild(cv);const dpr=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
- const cs=getComputedStyle(document.documentElement),cols=[cs.getPropertyValue('--gold').trim()||'#c9892b','#f2c46b','#7fd4a3',cs.getPropertyValue('--ac').trim()||'#1f5c40','#ffffff','#e86a4a'];
+ const cs=getComputedStyle(document.documentElement),cols=nySeason()?HOLC:[cs.getPropertyValue('--gold').trim()||'#c9892b','#f2c46b','#7fd4a3',cs.getPropertyValue('--ac').trim()||'#1f5c40','#ffffff','#e86a4a'];
  const hero=document.querySelector('.cl-hero'),r=hero?hero.getBoundingClientRect():{left:0,top:0,width:W,height:200},ox=r.left+r.width/2,oy=r.top+r.height*.45;
  const ps=Array.from({length:n},()=>{const a=-Math.PI/2+(Math.random()-.5)*(small?1.4:2.2),v=(small?4:6)+Math.random()*(small?4:7);return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)],sh:Math.random()<.3}});
  const t0=performance.now(),D=small?1300:2600;const f=now=>{const t=now-t0;x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-t/D);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.sh){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()});if(t<D)requestAnimationFrame(f);else cv.remove()};requestAnimationFrame(f)}
 const BADGES=[{id:'first',e:'👣',n:'First step',ok:c=>c.es.length>=1},{id:'s3',e:'🔥',n:'3-week streak',ok:c=>c.longest>=3},{id:'s5',e:'⚡',n:'5-week streak',ok:c=>c.longest>=5},{id:'s10',e:'💎',n:'10-week streak',ok:c=>c.longest>=10},
- {id:'c1',e:'🌲',n:'Foothills',ok:c=>c.best>=.25},{id:'c2',e:'🪨',n:'Halfway Ridge',ok:c=>c.best>=.5},{id:'c3',e:'❄️',n:'High Camp',ok:c=>c.best>=.75},{id:'top',e:'🏆',n:'Summit',ok:c=>c.best>=1}];
+ {id:'c1',e:'🌲',n:'Foothills',ok:c=>c.best>=.25},{id:'c2',e:'🪨',n:'Halfway Ridge',ok:c=>c.best>=.5},{id:'c3',e:'❄️',n:'High Camp',ok:c=>c.best>=.75},{id:'top',e:'🏆',n:'Summit',ok:c=>c.best>=1},{id:'res',e:'🎆',n:'Resolution made',ok:c=>!!c.res},{id:'ny',e:'🥂',n:'New Year check-in',ok:c=>c.es.some(x=>x.d.slice(5,7)==='01'&&+x.d.slice(8,10)<=7)}];
 function climbNudge(c){const h=c.es;if(h.length<2)return '';const a=h[h.length-2],b=h[h.length-1],dd=daysBetween(a.d,b.d);
  if(dd>=5&&Math.abs(b.kg-a.kg)/a.kg/(dd/7)>0.012)return `<div class="note" style="font-size:14px">⚠️ Your weight changed faster than about 1% a week since your last check-in. Faster isn't always better. A steady pace protects your muscle and energy, and is easier to keep. Talk with a doctor if it keeps up.</div>`;return ''}
+function resCard(c){const s=S.stats||{},ny=nySeason(),r=s.res&&s.res.text?s.res:null,cd=ny?(ny.pre?`<span class="ny-cd">🎉 ${ny.days} day${ny.days===1?'':'s'} to ${ny.Y}</span>`:`<span class="ny-cd">🥂 Happy New Year!</span>`):'';
+ if(r&&!resEdit){const fresh=ny&&!ny.pre&&c&&!c.bad&&s.climb&&s.climb.d<ny.Y+'-01-01';
+  return `<div class="cl-card ny-card">${cd}<div class="mt">My ${r.y} resolution</div><div class="ny-q">“${esc(r.text)}”</div>${r.plan?`<div class="mt">📅 ${esc(r.plan)}</div>`:''}
+  ${ny&&ny.pre&&r.y===ny.Y?`<div class="ny-tip">Get a head start. Every check-in you log before January 1 already counts toward your ${ny.Y} climb.</div>`:''}
+  ${fresh?`<div class="ny-tip">New year, fresh start. Want a clean trail for ${ny.Y}? <button class="link" data-creset="ask">Start a fresh climb</button></div>`:''}
+  <div style="margin-top:8px"><button class="link" data-res="edit">Edit my resolution</button></div></div>`}
+ if(!ny&&!resEdit)return '';const Y=r?r.y:ny.Y,us=(s.u||'us')!=='metric';
+ const sug=[c&&!c.bad?`Reach ${wf(c.goal)} by spring`:'Reach my goal weight by spring','Check in every week','Cook 4 dinners at home a week','Eat protein at every meal'];
+ return `<div class="cl-card ny-card">${cd}<h3>${r?'Edit your '+Y+' resolution':ny.pre?'🎆 Start your '+Y+' resolution':'🎆 Your '+Y+' fresh start'}</h3>
+ <div class="mt">${r?'Keep it specific so you know when you\'ve done it.':'A new year is a natural fresh start, and people who write a goal down and plan when they\'ll act on it are more likely to keep it. Make yours official.'}</div>
+ <label class="l" for="r-txt" style="margin-top:10px">My resolution</label><textarea id="r-txt" rows="2" maxlength="120" placeholder="Reach my goal weight by spring">${r?esc(r.text):''}</textarea>
+ <div class="ny-sug">${sug.map(x=>`<button data-rsug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+ <label class="l" for="r-plan" style="margin-top:6px">When and where I'll do it (optional)</label><input id="r-plan" maxlength="100" placeholder="Every Sunday morning I'll check in and prep my meals" value="${r&&r.plan?esc(r.plan):''}">
+ <button class="p" data-res="save" style="width:100%;margin-top:12px">${r?'Save my resolution':'🥂 Make it official (+50 pts)'}</button>${r?`<div style="text-align:center;margin-top:8px"><button class="link" data-res="cancel">Cancel</button></div>`:''}<div class="err" id="r-err" style="margin:8px 0 0;color:#ffe7a8"></div></div>`}
+function resSave(){const t=($('r-txt').value||'').trim(),pl=($('r-plan').value||'').trim();if(!t){$('r-err').textContent='Write your resolution first, or tap one of the ideas.';return}
+ const ny=nySeason(),old=S.stats.res,isNew=!(old&&old.text);const b=climbState();S.stats.res={y:old&&old.text?old.y:(ny?ny.Y:new Date().getFullYear()),text:t.slice(0,120),plan:pl.slice(0,100),d:old&&old.d||today()};resEdit=false;
+ const a=climbState();if(isNew){climbFresh=['res'];climbMsg=`🎆 <b>It's official!</b> Your ${S.stats.res.y} resolution is set.${a&&!a.bad?` +50 points and a new badge: <b>Resolution made</b>.`:` Now start your climb below to turn it into a mountain.`}`;if(a&&!a.bad&&b&&!b.bad)climbAnim={from:a.cur,ptsFrom:b.pts,kind:'same'}}else climbMsg='✏️ <b>Resolution updated.</b>';
+ save();window.scrollTo(0,0);render();if(isNew)confetti(180)}
 function renderClimb(){const el=$('climbbody');if(!el)return;const s=S.stats||{},us=(s.u||'us')!=='metric',U=us?'lb':'kg',toU=kg=>us?lb(kg):+(+kg).toFixed(1),c=climbState();
- if(!c||c.bad){el.innerHTML=`<div class="cl-hero">${climbSvg(null)}<div class="cl-cap"><h3>Ready for the climb?</h3><div class="mt">Turn your weight goal into a mountain. Every weekly check-in moves you up the trail, earns points and gets you closer to the summit.</div></div></div>
+ if(!c||c.bad){el.innerHTML=`<div class="cl-hero">${climbSvg(null)}<div class="cl-cap"><h3>Ready for the climb?</h3><div class="mt">Turn your weight goal into a mountain. Every weekly check-in moves you up the trail, earns points and gets you closer to the summit.</div></div></div>${climbMsg?`<div class="cl-cele" role="status">${climbMsg}</div>`:''}${resCard(c)}
  <div class="cl-card"><h3>Start your climb</h3>${c&&c.bad?'<div class="err" style="margin:0 0 6px">Your goal weight is already reached from where you started. Pick a new goal weight below.</div>':''}
  <div class="row2"><div><label class="l" for="c-sw">Current weight (${U})</label><input id="c-sw" type="number" inputmode="decimal" min="0" step="0.1" value="${s.kg?toU(s.kg):''}"></div><div><label class="l" for="c-gw">Goal weight (${U})</label><input id="c-gw" type="number" inputmode="decimal" min="0" step="0.1" value="${s.goalKg?toU(s.goalKg):''}"></div></div>
  <button class="p" data-cstart style="width:100%;margin-top:12px">🏔 Start my climb</button><div class="err" id="c-err" style="margin:8px 0 0"></div>
@@ -615,16 +660,17 @@ function renderClimb(){const el=$('climbbody');if(!el)return;const s=S.stats||{}
  ${next?(()=>{const a=CAMPS[ci].t,sp=Math.max(0,Math.min(1,(c.cur-a)/(next.t-a))),togo=Math.max(0,c.dir==='lose'?c.now-campW(c,next.t):campW(c,next.t)-c.now);return `<div class="cl-next"><span>Next: <b>${next.n.split(' · ')[0]}</b></span><span><b>${wf(togo)}</b> to go</span></div><div class="cl-seg" role="progressbar" aria-valuenow="${Math.round(sp*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to ${next.n}"><span style="width:${Math.max(4,Math.round(sp*100))}%"><i></i></span></div>`})():''}
  <span class="cl-chip">⛺ ${ci+1} of 5 camps · ${Math.round(c.cur*100)}% of the climb</span>
  <div class="cl-nums"><div><b id="cl-pts">${cN(c.pts)}</b><span>points</span></div><div><b>${cN(c.elev)}</b><span>${c.unit} of ${cN(c.SUM)}</span></div><div><b>${c.streak}🔥</b><span>week streak</span></div></div></div></div>
- ${climbNudge(c)}
+ ${resCard(c)}${climbNudge(c)}
  <div class="cl-card"><h3>${loggedToday?'Update today\'s weight':'Log your weight'}</h3><div class="mt">Check in once a week, same time of day, for the truest trail. +25 points every check-in.</div>
  <div class="cl-log"><div><label class="l" for="c-w">Today (${U})</label><input id="c-w" type="number" inputmode="decimal" min="0" step="0.1" placeholder="${toU(c.now)}"></div><button class="p" data-clog>Log it</button></div><div class="err" id="c-err" style="margin:8px 0 0"></div></div>
  <div class="cl-card"><h3>Trail camps</h3><div class="cl-camps">${CAMPS.map((k,i)=>{const on=c.best>=k.t-1e-9;return `<div class="cl-camp${on?' on':''}"><span class="dot">${on?'✓':k.e}</span><span class="nm"><b>${k.n}</b><div class="mt">${i===0?'Start · '+wf(c.start):wf(campW(c,k.t))}</div></span><span class="pt">${i===0?'':on?'reached':'+'+(k.t>=1?300:100)+' pts'}</span></div>`}).join('')}</div></div>
  <div class="cl-card"><h3>Badges</h3><div class="mt">${c.badges.filter(x=>x.on).length} of ${BADGES.length} earned. Keep checking in to collect them all.</div><div class="cl-badges">${c.badges.map(x=>`<div class="cl-bdg${x.on?' on':''}${x.on&&climbFresh.includes(x.id)?' fresh':''}"><span class="md" aria-hidden="true">${x.on?x.e:'🔒'}</span>${x.n}</div>`).join('')}</div></div>
  ${rows?`<div class="cl-card"><h3>Your check-ins</h3><table class="cl-hist"><tbody>${rows}</tbody></table></div>`:''}
- <div class="cl-card cl-how"><details><summary>How points work</summary><ul><li><b>+25</b> for every check-in (${cN(c.pCheck)} so far)</li><li><b>+10</b> for every 1% of the way to your goal (${cN(c.pProg)} so far)</li><li><b>+100</b> for each camp and <b>+300</b> for the summit (${cN(c.pCamp)} so far)</li><li><b>+20</b> for every week you keep your check-in streak going (${cN(c.pStreak)} so far)</li></ul><div class="mt" style="margin-top:6px">Points never go down. A small slide back is a normal part of any climb, so you keep everything you've earned.</div></details></div>
+ <div class="cl-card cl-how"><details><summary>How points work</summary><ul><li><b>+25</b> for every check-in (${cN(c.pCheck)} so far)</li><li><b>+10</b> for every 1% of the way to your goal (${cN(c.pProg)} so far)</li><li><b>+100</b> for each camp and <b>+300</b> for the summit (${cN(c.pCamp)} so far)</li><li><b>+20</b> for every week you keep your check-in streak going (${cN(c.pStreak)} so far)</li><li><b>+50</b> for making a New Year's resolution (${cN(c.pRes)} so far)</li></ul><div class="mt" style="margin-top:6px">Points never go down. A small slide back is a normal part of any climb, so you keep everything you've earned.</div></details></div>
  <div style="text-align:center;margin:4px 0 18px">${climbAsk?`<div class="note" style="text-align:left"><b>Start a new climb from ${wf(c.now)}?</b><div class="mt" style="margin:2px 0 8px">Your points and camps reset. Your weight history stays saved.</div><button class="p" data-creset="yes" style="padding:8px 14px">Start over</button> <button class="s" data-creset="no" style="padding:8px 14px">Cancel</button></div>`:`<button class="link" data-go="stats">Change my goal weight</button> · <button class="link" data-creset="ask">Start a new climb</button>`}</div>`;
  placeClimb(c)}
-function renderHClimb(){const c=climbState(),h=$('hclimb'),m=$('mclimb');
+function renderHClimb(){const c=climbState(),h=$('hclimb'),m=$('mclimb'),ny=nySeason(),rs=S.stats&&S.stats.res;
+ if(ny&&!(rs&&rs.text&&rs.y===ny.Y)){const t=`<button class="cl-mini" data-go="climb"><span class="ic">🎆</span><span><b>Start your ${ny.Y} resolution</b><br><span class="mt">${ny.pre?ny.days+' day'+(ny.days===1?'':'s')+' to '+ny.Y+'. Make it official and climb into the new year.':'Fresh start! Make it official and climb into '+ny.Y+'.'}</span></span><span class="go">›</span></button>`;if(h)h.innerHTML=t;if(m)m.innerHTML=t;return}
  const card=c&&!c.bad?`<button class="cl-mini" data-go="climb"><span class="ic">🏔</span><span><b>Goal Climb</b><br><span class="mt">${c.best>=1?'Summit reached!':CAMPS[c.campIdx].n.split(' · ')[0]+' · '+cN(c.elev)+' '+c.unit} · ${cN(c.pts)} pts${c.streak?' · '+c.streak+'🔥':''}</span><div class="cl-bar"><span style="width:${Math.round(c.cur*100)}%"></span></div></span><span class="go">›</span></button>`
   :`<button class="cl-mini" data-go="climb"><span class="ic">🏔</span><span><b>Take the Goal Climb</b><br><span class="mt">Turn your weight goal into a mountain. Log your weight, earn points and reach the summit.</span></span><span class="go">›</span></button>`;
  if(h)h.innerHTML=card;if(m)m.innerHTML=card}
@@ -699,10 +745,10 @@ async function adjustWeek(k,btn,err){const pl=wkPlan(k),t=tgt();if(!pl||!t)retur
  if(nd.some(d=>!d)){if(!err.textContent)err.textContent='Some dinners for '+wkLabel(k)+' did not come back. Try again.';return false}
  withWeek(k,()=>{S.plan={days:nd,tgt:tgtSnap()};rebuildPlanGl()});return true}
 function goalsFromStats(st){const c=calc(st);if(c.err)return false;Object.assign(S.goals,{on:true,mode:'day',preset:'From my stats',cal:c.kcal,p:c.p,c:c.c,f:c.f,fiber:c.fiber});return true}
-$('ssave').onclick=()=>{const st=readStats(),before=tgtSnap(),bc=S.goals.on?S.goals.cal:0;st.hist=(S.stats.hist||[]).slice();if(S.stats.climb)st.climb=S.stats.climb;S.stats=st;logWeight(st.kg);S.ci.last=today();ciFocus=false;$('s-w').classList.remove('hl');$('s-cimsg').style.display='none';
+$('ssave').onclick=()=>{const st=readStats(),before=tgtSnap(),bc=S.goals.on?S.goals.cal:0;st.hist=(S.stats.hist||[]).slice();if(S.stats.climb)st.climb=S.stats.climb;if(S.stats.res)st.res=S.stats.res;S.stats=st;logWeight(st.kg);S.ci.last=today();ciFocus=false;$('s-w').classList.remove('hl');$('s-cimsg').style.display='none';
  let m='Saved.';if(S.goals.preset==='From my stats'&&goalsFromStats(st)){m+=' Your nutrition goals were updated to match'+(bc&&bc!==S.goals.cal?' (daily target '+bc.toLocaleString()+' → '+S.goals.cal.toLocaleString()+' kcal)':'')+'.'}
  save();render();renderSSum(st);const n=staleWeeks().length;$('sok').innerHTML=esc(m)+(n?` <b>${n} upcoming week${n>1?'s aren\'t':' isn\'t'} matched to your new targets.</b> <button class="link" data-review>Review ${n>1?'them':'it'} ›</button>`:'')};
-$('suse').onclick=()=>{const st=readStats();st.hist=(S.stats.hist||[]).slice();if(S.stats.climb)st.climb=S.stats.climb;S.stats=st;logWeight(st.kg);S.ci.last=today();if(!goalsFromStats(st)){save();renderSSum(st);$('sok').textContent='Fill in your stats first.';return}save();render();go('goals');$('gok').textContent='Goals set from your stats. Adjust and save them here if you like.'};
+$('suse').onclick=()=>{const st=readStats();st.hist=(S.stats.hist||[]).slice();if(S.stats.climb)st.climb=S.stats.climb;if(S.stats.res)st.res=S.stats.res;S.stats=st;logWeight(st.kg);S.ci.last=today();if(!goalsFromStats(st)){save();renderSSum(st);$('sok').textContent='Fill in your stats first.';return}save();render();go('goals');$('gok').textContent='Goals set from your stats. Adjust and save them here if you like.'};
 const statLine=()=>{const s=S.stats;if(!s||!s.saved)return '<span class="ic">📏</span><span><b>My stats</b><br><span class="mt">Enter your age, height, weight, and activity to get recommended targets.</span></span>';return `<span class="ic">📏</span><span><b>My stats</b><br><span class="mt">${s.age} yrs · ${s.u==='us'?lb(s.kg)+' lb':s.kg+' kg'} · ${s.goal==='lose'?'Lose weight':s.goal==='gain'?'Gain weight':'Maintain'} · Tap to update</span></span>`};
 const statsTxt=()=>{const s=S.stats;if(!s||!s.saved||!s.age||s.age<18)return '';return ` About the person: age ${s.age}, ${s.sex==='male'?'male':s.sex==='female'?'female':'sex not stated'}, ${s.cm} cm, ${s.kg} kg, goal: ${s.goal==='lose'?'lose weight':s.goal==='gain'?'gain weight':'maintain weight'}${s.goal!=='maintain'&&s.goalKg?' (goal weight '+s.goalKg+' kg)':''}, activity: ${ACT[s.act][1]}. Use this to pick sensible portions and foods, but the nutrition goals above set the targets.`};
 const ctx=()=>`Cooking for: ${$('who').value}. Max cooking time: ${$('time').value}. Diet/dislikes: ${$('diet').value||'none'}. Ingredients on hand: ${S.items.join(', ')}.${goalTxt()}${statsTxt()}`;
