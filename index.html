@@ -634,7 +634,7 @@ function resCard(c){const s=S.stats||{},ny=nySeason(),r=s.res&&s.res.text?s.res:
  if(!ny&&!resEdit)return '';const Y=r?r.y:ny.Y,us=(s.u||'us')!=='metric';
  const sug=[c&&!c.bad?`Reach ${wf(c.goal)} by spring`:'Reach my goal weight by spring','Check in every week','Cook 4 dinners at home a week','Eat protein at every meal'];
  return `<div class="cl-card ny-card">${cd}<h3>${r?'Edit your '+Y+' resolution':ny.pre?'🎆 Start your '+Y+' resolution':'🎆 Your '+Y+' fresh start'}</h3>
- <div class="mt">${r?'Keep it specific so you know when you\'ve done it.':'A new year is a natural fresh start, and people who write a goal down and plan when they\'ll act on it are more likely to keep it. Make yours official.'}</div>
+ <div class="mt">${r?'Keep it specific so you know when you\'ve done it.':ny.pre?'This is your moment. A new year is the perfect fresh start, and you don\'t have to wait for January 1 to begin. Write down your goal, pick when you\'ll work on it and take your first step today. Future you will thank you.':'New year, fresh start, and it starts with you. Write down your goal, pick when you\'ll work on it and take your first step today. Every small step adds up to the summit.'}</div>
  <label class="l" for="r-txt" style="margin-top:10px">My resolution</label><textarea id="r-txt" rows="2" maxlength="120" placeholder="Reach my goal weight by spring">${r?esc(r.text):''}</textarea>
  <div class="ny-sug">${sug.map(x=>`<button data-rsug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <label class="l" for="r-plan" style="margin-top:6px">When and where I'll do it (optional)</label><input id="r-plan" maxlength="100" placeholder="Every Sunday morning I'll check in and prep my meals" value="${r&&r.plan?esc(r.plan):''}">
