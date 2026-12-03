@@ -185,6 +185,9 @@ textarea.sc-paste{width:100%;min-height:96px;padding:11px 12px;border:1px solid 
 <button class="qs" data-go="pantry" style="border:1.5px solid var(--ac)"><span class="ic">⚡</span><span><b>Quick Start: just want recipes?</b><br><span class="mt">Skip stats and goals. Add what's in your kitchen and get recipe ideas, a weekly meal plan, and a grocery list.</span></span><span style="margin-left:auto;color:var(--acx);font-size:20px">›</span></button>
 <div class="how" id="how"></div>
 <h2 class="s"><span id="hwt">This Week's Meal Plan</span> <button class="link" data-go="plan">View All</button></h2><div id="hplan"></div>
+<h2 class="s">Settings</h2><div class="gc" style="margin:0 0 14px"><button class="mr" data-go="pantry"><span>My ingredients &amp; settings</span><span>›</span></button><button class="mr" data-go="stats"><span>My Stats</span><span>›</span></button><button class="mr" data-go="goals"><span>Nutrition goals</span><span>›</span></button></div>
+<div class="note"><b>All done?</b><div class="mt" style="margin:4px 0 10px">Clear your ingredients and every week's meal plan and grocery list to start fresh. Your favorite meals stay saved.</div><button class="p" id="reset">Reset</button></div>
+<p class="mt">Ideas are AI-generated. Check allergens and food safety yourself.</p>
 </div></section>
 
 <section class="view" id="v-plan">
@@ -297,16 +300,10 @@ textarea.sc-paste{width:100%;min-height:96px;padding:11px 12px;border:1px solid 
 </section>
 
 <section class="view" id="v-climb">
-<div class="top"><button data-go="more" aria-label="Back to More">‹</button><span>Goal Climb</span><span style="width:40px"></span></div>
+<div class="top"><button data-go="home" aria-label="Back to Home">‹</button><span>Goal Climb</span><span style="width:40px"></span></div>
 <div class="pad" id="climbbody"></div>
 </section>
 
-<section class="view" id="v-more">
-<div class="top"><span style="width:40px"></span><span>More</span><span style="width:40px"></span></div>
-<div class="pad"><div class="tip"><span class="ti">💡</span><div>Shortcuts to your settings, plus Reset when you want to start over.</div></div><div id="mclimb"></div><div class="gc" style="margin:0 0 14px"><button class="mr" data-go="pantry"><span>My ingredients &amp; settings</span><span>›</span></button><button class="mr" data-go="stats"><span>My Stats</span><span>›</span></button><button class="mr" data-go="goals"><span>Nutrition goals</span><span>›</span></button><button class="mr" data-go="plan" data-s="fav"><span>Favorites</span><span>›</span></button></div>
-<div class="note"><b>All done?</b><div class="mt" style="margin:4px 0 10px">Clear your ingredients and every week's meal plan and grocery list to start fresh. Your favorite meals stay saved.</div><button class="p" id="reset">Reset</button></div>
-<p class="mt">Ideas are AI-generated. Check allergens and food safety yourself.</p></div>
-</section>
 </div>
 
 <nav class="tabbar">
@@ -315,7 +312,6 @@ textarea.sc-paste{width:100%;min-height:96px;padding:11px 12px;border:1px solid 
 <button data-go="gcal"><svg viewBox="0 0 24 24"><path d="M3 4h3l2 12h10l2-8H7"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>Grocery List</button>
 <button data-go="cal"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Calendar</button>
 <button data-go="school"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>My School</button>
-<button data-go="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>More</button>
 </nav>
 
 <script>
@@ -357,7 +353,7 @@ const ORDER=['Produce','Proteins','Pantry','Dairy','Other'],EM={Produce:'🥬',P
 const lk={};Object.keys(CATS).forEach(k=>CATS[k].forEach(n=>lk[n.toLowerCase()]=GR[k]||'Pantry'));
 const catOf=(n,c)=>ORDER.find(o=>o.toLowerCase()===String(c||'').toLowerCase())||lk[String(n).toLowerCase()]||'Other';
 
-function show(v){if(!$('v-'+v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(v!=='climb'){climbMsg='';climbAsk=false;climbFresh=[]}const t=(v==='pantry'||v==='goals'||v==='stats')?'home':v==='groc'?'gcal':v==='climb'?'more':v;if(v==='school')renderSchool();document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));window.scrollTo(0,0);if(v==='goals')fillGoals();if(v==='stats')fillStats();if(v==='gcal'){renderGcal();const c=document.querySelector('#gcalbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}if(v==='cal'){const c=document.querySelector('#calbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}}
+function show(v){if(!$('v-'+v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));if(v!=='climb'){climbMsg='';climbAsk=false;climbFresh=[]}const t=(v==='pantry'||v==='goals'||v==='stats')?'home':v==='groc'?'gcal':v==='climb'?'home':v;if(v==='school')renderSchool();document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.go===t));window.scrollTo(0,0);if(v==='goals')fillGoals();if(v==='stats')fillStats();if(v==='gcal'){renderGcal();const c=document.querySelector('#gcalbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}if(v==='cal'){const c=document.querySelector('#calbody .mon.cur');if(c)c.scrollIntoView({block:'start'})}}
 function go(v){try{location.hash=v}catch(e){}show(v)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='sc-file'){const tx=$('sc-text');if(tx)S.school.draft=tx.value.slice(0,6000);[...e.target.files].slice(0,4-scImgs.length).forEach(f=>{if(/^image\//.test(f.type))scImgs.push({file:f,url:URL.createObjectURL(f)})});renderSchool()}});
